@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRRA | Home of Dude</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="live-status">
+                <span class="dot"></span> LIVE NOW
+            </div>
+            <h1 class="logo">SRRA <span class="red-text">GANG</span></h1>
+            <p class="tagline">Chaos in Los Santos. Led by <span class="white-text">Dude</span>.</p>
+            <a href="https://discord.gg/yourlink" class="join-btn">JOIN THE DISCORD</a>
+        </div>
+    </header>
+
+    <section class="roster-section">
+        <h2 class="section-title">SRRA <span class="red-text">ROSTER</span></h2>
+        <div class="roster-grid">
+            <div class="member-card">
+                <div class="card-image">
+                    <img src="dude.jpg" alt="Dude">
+                    <div class="rank-tag">LEADER</div>
+                </div>
+                <div class="card-info">
+                    <h3>DUDE</h3>
+                    <p>The Mastermind</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <audio id="main-audio" src="assets/music/Sucker.mp3" loop></audio>
+
+<div class="audio-controller">
+    <div class="song-info">
+        <span class="song-name">Marcus King - Sucker</span>
+        <span class="status">NOW PLAYING</span>
+    </div>
+    <button id="play-pause-btn" class="control-btn">
+        <span id="btn-icon">▶</span>
+    </button>
+</div>
+    <section class="vault-section">
+        <h2 class="section-title">THE <span class="red-text">VAULT</span></h2>
+        <div class="video-grid">
+            <div class="video-card">
+                <iframe width="100%" height="315" 
+                    src="https://www.youtube.com/embed/iPhDMiM4wrY" 
+                    frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SRRA GANG | Created for the Community</p>
+    </footer>
+    <script>
+    const audio = document.getElementById('main-audio');
+    const btn = document.getElementById('play-pause-btn');
+    const icon = document.getElementById('btn-icon');
+
+    btn.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play();
+            icon.innerText = '⏸'; // Changes to Pause icon
+            document.querySelector('.status').innerText = "NOW PLAYING";
+        } else {
+            audio.pause();
+            icon.innerText = '▶'; // Changes to Play icon
+            document.querySelector('.status').innerText = "PAUSED";
+        }
+    });
+</script>
+
+</body>
+</html>
